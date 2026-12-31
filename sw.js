@@ -1,5 +1,5 @@
 // 鞋柜研究所识图缓存：vectors.bin 秒开(后台更新)，其余走网络保证数据新鲜
-const CACHE='xiegui-ai-v1';
+const CACHE='xiegui-ai-v2';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
  const keys=await caches.keys();
@@ -7,7 +7,7 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
  await self.clients.claim();})());});
 self.addEventListener('fetch',e=>{
  const url=new URL(e.request.url);
- if(e.request.method!=='GET'||!url.pathname.endsWith('/vectors.bin'))return;
+ if(e.request.method!=='GET'||!(url.pathname.endsWith('/vectors.bin')||url.pathname.includes('/thumbs/')||url.pathname.includes('/packs/')))return;
  e.respondWith((async()=>{
   const cache=await caches.open(CACHE);
   const hit=await cache.match(e.request);
